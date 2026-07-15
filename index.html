@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>库克群岛 Cook Islands — 深蓝色的珍珠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link id="faviconLink" rel="icon" type="image/png" href="">
+<style>
+  :root{
+    --indigo-deep:#262B7A;
+    --indigo-mid:#4348B5;
+    --lagoon:#5FD6E8;
+    --pearl:#C9A6E0;
+    --sand:#EEEAF8;
+    --paper:#F6F5FC;
+    --ink:#1B1E4D;
+    --line: rgba(27,30,77,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;overflow-x:hidden;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+
+  /* ---------- LANG TOGGLE ---------- */
+  #langToggle{
+    position:fixed;top:1.4rem;right:1.4rem;z-index:1000;
+    display:flex;align-items:center;
+    background:rgba(38,43,122,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(246,245,252,0.35);border-radius:999px;padding:.3rem;
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.04em;
+    cursor:pointer;user-select:none;transition:border-color .3s ease;
+  }
+  #langToggle:hover{border-color:var(--lagoon);}
+  #langToggle span{padding:.4rem .85rem;border-radius:999px;color:rgba(246,245,252,0.6);transition:color .3s ease, background .3s ease;}
+  #langToggle span.on{background:var(--lagoon);color:var(--indigo-deep);font-weight:500;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:url('https://commons.wikimedia.org/wiki/Special:FilePath/Aitutaki-Motu%20Tapuaetai.jpg') center/cover no-repeat;filter:saturate(1.05);}
+  .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg, rgba(38,43,122,0.25) 0%, rgba(38,43,122,0.4) 40%, rgba(20,22,64,0.93) 100%);}
+  .hero-content{position:relative;z-index:2;padding:0 6vw 8vh;max-width:980px;}
+  .hero-eyebrow{display:flex;align-items:center;gap:.6em;font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lagoon);margin-bottom:1.4rem;}
+  .hero-eyebrow::before{content:"";width:28px;height:1px;background:var(--lagoon);display:inline-block;}
+  .hero h1{font-size:clamp(2.6rem, 7vw, 5.6rem);line-height:1.02;margin-bottom:1.1rem;}
+  .hero h1 em{font-style:italic;color:var(--pearl);font-weight:500;}
+  .hero p{font-size:clamp(1rem,1.6vw,1.2rem);max-width:580px;color:rgba(246,245,252,0.88);font-weight:400;}
+  .hero-scrollcue{position:absolute;bottom:2.4rem;left:6vw;z-index:2;display:flex;align-items:center;gap:.7em;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;color:rgba(246,245,252,0.75);}
+  .hero-scrollcue .line{width:1px;height:34px;background:rgba(246,245,252,0.5);position:relative;overflow:hidden;}
+  .hero-scrollcue .line::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--lagoon);animation:drip 2.2s ease-in-out infinite;}
+  @keyframes drip{0%{top:-100%;}60%{top:100%;}100%{top:100%;}}
+
+  /* ---------- STAT BAR ---------- */
+  .statbar{background:var(--indigo-deep);color:#fff;display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:2.6rem 1.5rem;text-align:center;border-right:1px solid rgba(246,245,252,0.14);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Fraunces',serif;font-size:clamp(1.7rem,3vw,2.6rem);color:var(--lagoon);}
+  .stat .lbl{margin-top:.4rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.06em;color:rgba(246,245,252,0.68);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:7rem 6vw;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem;border-bottom:1px solid var(--line);padding-bottom:1.6rem;}
+  .section-head .tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo-mid);}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);}
+
+  /* ---------- 概况 / GEOGRAPHY ---------- */
+  .geo{background:var(--paper);}
+  .geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .geo-grid p{margin-bottom:1.2rem;max-width:52ch;color:#39406B;}
+  .geo-grid .lede{font-size:1.15rem;color:var(--ink);font-weight:500;}
+  .map-frame{border-radius:2px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(38,43,122,0.4);}
+  .map-frame iframe{width:100%;height:420px;display:block;border:0;}
+  .map-cap{margin-top:.8rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#7a7fa8;letter-spacing:.02em;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--indigo-deep);color:#fff;}
+  .gallery .section-head{border-bottom-color:rgba(246,245,252,0.18);}
+  .gallery .section-head .tag{color:var(--lagoon);}
+  .gallery p.intro{max-width:60ch;color:rgba(246,245,252,0.78);margin-bottom:3rem;}
+  .gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:1rem;}
+  .gallery-grid figure{position:relative;overflow:hidden;border-radius:2px;margin:0;}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+  .gallery-grid figure:hover img{transform:scale(1.06);}
+  .gallery-grid figure.tall{grid-row:span 2;}
+  .gallery-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.03em;background:linear-gradient(0deg, rgba(20,22,64,0.85), transparent);color:#fff;}
+
+  /* ---------- 黑珍珠 / SIGNATURE VISUAL ---------- */
+  .pearl{background:var(--paper);}
+  .pearl-inner{display:grid;grid-template-columns:0.9fr 1.1fr;gap:4rem;align-items:center;}
+  .pearl p{color:#39406B;max-width:50ch;margin-bottom:1.1rem;}
+  .pearl .lede{font-size:1.15rem;color:var(--ink);font-weight:500;}
+  .pearl-widget{position:relative;aspect-ratio:480/300;border-radius:4px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(38,43,122,0.4);}
+  .pearl-widget img{width:100%;height:100%;object-fit:cover;display:block;}
+  .pearl-widget::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(20,22,64,0.8) 0%, rgba(20,22,64,0.1) 45%, transparent 70%);}
+  .pearl-widget-text{position:absolute;left:1.8rem;bottom:1.4rem;right:1.8rem;z-index:2;}
+  .pearl-widget-text .title{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.03em;color:#fff;margin-bottom:.5rem;}
+  .pearl-caption{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,0.82);flex-wrap:wrap;gap:.4rem .8rem;}
+
+  /* ---------- 海外库克人 / DIASPORA ---------- */
+  .diaspora{background:var(--indigo-mid);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .diaspora .section-head{border-bottom-color:rgba(246,245,252,0.22);}
+  .diaspora .section-head .tag{color:var(--pearl);}
+  .diaspora p{color:rgba(246,245,252,0.86);max-width:52ch;margin-bottom:1.1rem;}
+  .diaspora ul{list-style:none;margin-top:1.6rem;}
+  .diaspora li{display:flex;gap:1rem;padding:1rem 0;border-top:1px solid rgba(246,245,252,0.2);font-size:.95rem;color:#fff;}
+  .diaspora li:last-child{border-bottom:1px solid rgba(246,245,252,0.2);}
+  .diaspora li .k{font-family:'JetBrains Mono',monospace;color:var(--lagoon);font-size:.8rem;min-width:6.5em;}
+  .diaspora-visual{aspect-ratio:4/5;background:url('https://commons.wikimedia.org/wiki/Special:FilePath/High%20peak%2C%20RAROTONGA%2C%20COOK%20ISLANDS.jpg') center/cover;border-radius:4px;position:relative;box-shadow:0 30px 70px -30px rgba(0,0,0,0.45);}
+  .diaspora-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg, rgba(95,214,232,0.28), rgba(20,22,64,0.15));mix-blend-mode:multiply;}
+
+  /* ---------- 视频 / FIELD FOOTAGE ---------- */
+  .field{background:var(--sand);}
+  .field .section-head{border-bottom-color:rgba(27,30,77,0.15);}
+  .field-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .field p{color:#4C4770;max-width:48ch;margin-bottom:1.1rem;}
+  .field .lede{font-size:1.1rem;color:var(--ink);font-weight:500;}
+  .video-frame{position:relative;border-radius:2px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(38,43,122,0.4);aspect-ratio:16/9;}
+  .video-frame iframe{width:100%;height:100%;display:block;border:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--indigo-deep);color:rgba(246,245,252,0.65);padding:3.5rem 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.03em;}
+  footer strong{color:#fff;font-family:'Fraunces',serif;font-size:1rem;font-weight:600;letter-spacing:0;}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:860px){
+    .statbar{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .geo-grid,.pearl-inner,.diaspora,.field-inner{grid-template-columns:1fr;gap:2.4rem;}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px;}
+    .gallery-grid figure.tall{grid-row:span 1;grid-column:span 2;}
+    section{padding:4.5rem 6vw;}
+    .diaspora-visual{order:-1;aspect-ratio:16/9;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .hero-scrollcue .line::after{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div id="langToggle" onclick="setLang(currentLang==='zh'?'en':'zh')">
+    <span id="langZh" class="on">中</span><span id="langEn">EN</span>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="t-eyebrow">南太平洋 · 波利尼西亚 · 15座岛屿</div>
+      <h1 id="t-h1">库克群岛<br><em>Cook Islands</em></h1>
+      <p id="t-hero-p">以航海家詹姆斯·库克命名的十五座岛屿，南部是绿意葱茏的火山岛，北部是散落深海之上的珊瑚环礁——世界闻名的黑珍珠，就产自这片最偏远的潟湖之中。</p>
+    </div>
+    <div class="hero-scrollcue"><div class="line"></div><span id="t-scroll">向下滚动</span></div>
+  </section>
+
+  <div class="statbar">
+    <div class="stat"><div class="num mono">240 km²</div><div class="lbl" id="t-stat1">国土总面积</div></div>
+    <div class="stat"><div class="num mono">~17,600</div><div class="lbl" id="t-stat2">本岛常住人口</div></div>
+    <div class="stat"><div class="num mono">652 m</div><div class="lbl" id="t-stat3">全国最高峰</div></div>
+    <div class="stat"><div class="num mono">1965</div><div class="lbl" id="t-stat4">与新西兰自由联合</div></div>
+  </div>
+
+  <section class="geo reveal">
+    <div class="section-head">
+      <h2 id="t-geo-h2">一分为二的十五座岛</h2>
+      <div class="tag" id="t-geo-tag">Geography · 地理</div>
+    </div>
+    <div class="geo-grid">
+      <div>
+        <p class="lede" id="t-geo-p1">库克群岛由15座岛屿组成，清晰地分成南北两组：南部8座岛屿多为多山的火山岛，土壤肥沃，首都阿瓦鲁阿就位于最大的岛屿拉罗汤加；北部7座则是地势低平的珊瑚环礁，土地贫瘠，却盛产黑珍珠。</p>
+        <p id="t-geo-p2">1773年，英国航海家詹姆斯·库克船长途经此地并将其记录在案，后人以他的名字为群岛命名。拉罗汤加岛最高峰特芒阿峰海拔652米，与北部环礁几乎与海平面齐平的地势，形成鲜明对比。</p>
+        <p id="t-geo-p3">虽然陆地总面积仅240平方公里，但库克群岛专属经济区海域面积却达约196万平方公里，渔业资源是这个国家重要的经济命脉之一。</p>
+      </div>
+      <div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9716340.13315445!2d-166.23234333797478!3d-15.565496119104992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x71548aefb97bdedd%3A0x24ca50e8808b4d8!2z5bqT5YWL576k5bKb!5e1!3m2!1szh-CN!2sus!4v1784017390937!5m2!1szh-CN!2sus" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="map-cap" id="t-map-cap">GOOGLE MAPS — 库克群岛在南太平洋的位置</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery reveal">
+    <div class="section-head">
+      <h2 id="t-gal-h2">艾图塔基与拉罗汤加</h2>
+      <div class="tag" id="t-gal-tag">Scenery · 风光</div>
+    </div>
+    <p class="intro" id="t-gal-intro">艾图塔基潟湖常被誉为"世界上最美的潟湖"之一，而拉罗汤加陡峭的火山山脊，又让库克群岛多了一份南太平洋岛屿少见的地形层次。</p>
+    <div class="gallery-grid">
+      <figure class="tall">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aitutaki-Motu%20Tapuaetai.jpg" alt="艾图塔基独脚岛">
+        <figcaption id="t-cap1">艾图塔基 · 独脚岛</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aitutaki%20Aerial.jpg" alt="艾图塔基潟湖航拍">
+        <figcaption id="t-cap2">艾图塔基 · 潟湖航拍</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/View%20from%20Maungapu%20(7374323804).jpg" alt="芒阿普山观景">
+        <figcaption id="t-cap3">芒阿普山 · 观景</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/High%20peak%2C%20RAROTONGA%2C%20COOK%20ISLANDS.jpg" alt="拉罗汤加山峰">
+        <figcaption id="t-cap4">拉罗汤加 · 火山山峰</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tapuaetai%20One%20Foot%20Island.jpg" alt="独脚岛沙滩">
+        <figcaption id="t-cap5">独脚岛 · 沙滩</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pearl reveal">
+    <div class="section-head">
+      <h2 id="t-pe-h2">深海潟湖里长出的黑珍珠</h2>
+      <div class="tag" id="t-pe-tag">Black Pearl · 黑珍珠</div>
+    </div>
+    <div class="pearl-inner">
+      <div>
+        <p class="lede" id="t-pe-p1">在距首都拉罗汤加约1,200公里外的马尼希基环礁，生活着不到250位居民，几乎所有人都以养殖黑珍珠为生，这里也被称为"珍珠之岛"。</p>
+        <p id="t-pe-p2">黑珍珠由黑蝶贝分泌孕育，需要在潟湖中生长18个月到2年才能收获，呈现出从银灰、孔雀绿到玫瑰紫的丰富光泽，是库克群岛最具代表性的出口产品之一。</p>
+        <p id="t-pe-p3">但马尼希基本身也异常脆弱：整座环礁最高处仅海拔4米左右，1997年的热带气旋"马丁"曾夺去19条生命，如今气候变化带来的海平面上升，正让这座"珍珠之岛"的未来同样悬于一线。</p>
+      </div>
+      <div class="pearl-widget">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Manihiki%20from%20eol-jsc-NASA-gov.JPG" alt="马尼希基环礁卫星图">
+        <div class="pearl-widget-text">
+          <div class="title mono" id="t-pe-svg1">马尼希基环礁 · 卫星视角</div>
+          <div class="pearl-caption">
+            <span id="t-pc1">养殖周期 18–24 个月</span>
+            <span id="t-pc2">最高海拔约 4 米</span>
+            <span id="t-pc3">常住人口不足 250 人</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="diaspora reveal">
+    <div>
+      <div class="section-head">
+        <h2 id="t-di-h2">比本岛人口多得多的海外库克人</h2>
+        <div class="tag" id="t-di-tag">Diaspora · 海外库克人</div>
+      </div>
+      <p id="t-di-p">库克群岛本岛常住人口约1.76万，而持新西兰护照、生活在新西兰的库克群岛人却超过6万——海外库克人的数量，是本岛人口的三倍以上。</p>
+      <ul>
+        <li><span class="k mono" id="t-di-k1">国籍</span><span id="t-di-v1">库克群岛人自动持有新西兰国籍，可自由迁徙、居住与工作</span></li>
+        <li><span class="k mono" id="t-di-v2-k">治理</span><span id="t-di-v2">自1965年起实行内部完全自治，外交与国防由新西兰协助</span></li>
+        <li><span class="k mono" id="t-di-k3">经济</span><span id="t-di-v3">旅游业约占国内生产总值一半，是当之无愧的经济支柱</span></li>
+        <li><span class="k mono" id="t-di-k4">追问</span><span id="t-di-v4">当大多数"库克人"生活在库克群岛之外，这个身份最终由谁、又该如何定义？</span></li>
+      </ul>
+    </div>
+    <div class="diaspora-visual"></div>
+  </section>
+
+  <section class="field reveal">
+    <div class="section-head">
+      <h2 id="t-field-h2">旅行者眼中的库克群岛</h2>
+      <div class="tag" id="t-field-tag">Field Footage · 民间影像</div>
+    </div>
+    <div class="field-inner">
+      <div class="video-frame">
+        <iframe id="fieldVideoFrame" src="https://www.youtube.com/embed/R50sBIsv67M" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div>
+        <p class="lede" id="t-field-p1">相比更知名的南太平洋岛国，库克群岛保持着一种低调的松弛感——没有拥挤的人潮，却有着常被称为"世界最美"的潟湖。</p>
+        <p id="t-field-p2">独立旅行者的镜头记录下艾图塔基潟湖的浅水跳岛、拉罗汤加的环岛骑行，以及这个国家不紧不慢、以海洋为节奏的日常生活。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong id="t-foot-title">库克群岛 · Cook Islands</strong><br><span id="t-foot1">波利尼西亚 · 南太平洋 · 自由联合于 1965 年</span></div>
+    <div id="t-foot2">地图：Google Maps ｜ 影像：Wikimedia Commons（CC BY / CC BY-SA / PD）｜ 视频：YouTube<br>数据参考：维基百科、库克群岛统计局、中国外交部公开资料</div>
+  </footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  items.forEach(el=>io.observe(el));
+
+  const translations = {
+    't-eyebrow': {zh:'南太平洋 · 波利尼西亚 · 15座岛屿', en:'South Pacific · Polynesia · 15 Islands'},
+    't-h1': {zh:'库克群岛<br><em>Cook Islands</em>', en:'Cook Islands<br><em>Pearl of the Pacific</em>'},
+    't-hero-p': {zh:'以航海家詹姆斯·库克命名的十五座岛屿，南部是绿意葱茏的火山岛，北部是散落深海之上的珊瑚环礁——世界闻名的黑珍珠，就产自这片最偏远的潟湖之中。', en:'Fifteen islands named after the navigator James Cook: lush volcanic peaks in the south, low coral atolls scattered over deep ocean in the north — and it\'s in one of the most remote of those lagoons that the world\'s famous black pearls are born.'},
+    't-scroll': {zh:'向下滚动', en:'Scroll down'},
+    't-stat1': {zh:'国土总面积', en:'Total land area'},
+    't-stat2': {zh:'本岛常住人口', en:'Resident population'},
+    't-stat3': {zh:'全国最高峰', en:'Highest peak'},
+    't-stat4': {zh:'与新西兰自由联合', en:'Free association with NZ'},
+    't-geo-h2': {zh:'一分为二的十五座岛', en:'Fifteen Islands, Two Halves'},
+    't-geo-tag': {zh:'Geography · 地理', en:'Geography'},
+    't-geo-p1': {zh:'库克群岛由15座岛屿组成，清晰地分成南北两组：南部8座岛屿多为多山的火山岛，土壤肥沃，首都阿瓦鲁阿就位于最大的岛屿拉罗汤加；北部7座则是地势低平的珊瑚环礁，土地贫瘠，却盛产黑珍珠。', en:'The Cook Islands\' 15 islands split cleanly into two groups: the eight southern islands are mostly mountainous and fertile volcanic isles — the capital, Avarua, sits on the largest, Rarotonga — while the seven northern islands are low-lying coral atolls with poor soil, but a rich yield of black pearls.'},
+    't-geo-p2': {zh:'1773年，英国航海家詹姆斯·库克船长途经此地并将其记录在案，后人以他的名字为群岛命名。拉罗汤加岛最高峰特芒阿峰海拔652米，与北部环礁几乎与海平面齐平的地势，形成鲜明对比。', en:'In 1773, British navigator Captain James Cook passed through and recorded the islands, which later took his name. Rarotonga\'s highest peak, Te Manga, rises 652 meters — a sharp contrast to the northern atolls, which sit barely above sea level.'},
+    't-geo-p3': {zh:'虽然陆地总面积仅240平方公里，但库克群岛专属经济区海域面积却达约196万平方公里，渔业资源是这个国家重要的经济命脉之一。', en:'Though the total land area is just 240 km², the Cook Islands\' exclusive economic zone spans roughly 1.96 million km² of ocean — fisheries remain a vital economic lifeline for the country.'},
+    't-map-cap': {zh:'GOOGLE MAPS — 库克群岛在南太平洋的位置', en:'GOOGLE MAPS — The Cook Islands\' location in the South Pacific'},
+    't-gal-h2': {zh:'艾图塔基与拉罗汤加', en:'Aitutaki & Rarotonga'},
+    't-gal-tag': {zh:'Scenery · 风光', en:'Scenery'},
+    't-gal-intro': {zh:'艾图塔基潟湖常被誉为"世界上最美的潟湖"之一，而拉罗汤加陡峭的火山山脊，又让库克群岛多了一份南太平洋岛屿少见的地形层次。', en:'Aitutaki\'s lagoon is often called one of the most beautiful in the world, while Rarotonga\'s steep volcanic ridgelines give the Cook Islands a sense of terrain rare among South Pacific island nations.'},
+    't-cap1': {zh:'艾图塔基 · 独脚岛', en:'Aitutaki · One Foot Island'},
+    't-cap2': {zh:'艾图塔基 · 潟湖航拍', en:'Aitutaki · Lagoon aerial'},
+    't-cap3': {zh:'芒阿普山 · 观景', en:'Maungapu · Viewpoint'},
+    't-cap4': {zh:'拉罗汤加 · 火山山峰', en:'Rarotonga · Volcanic peak'},
+    't-cap5': {zh:'独脚岛 · 沙滩', en:'One Foot Island · Beach'},
+    't-pe-h2': {zh:'深海潟湖里长出的黑珍珠', en:'Black Pearls, Grown in a Deep-Sea Lagoon'},
+    't-pe-tag': {zh:'Black Pearl · 黑珍珠', en:'Black Pearl'},
+    't-pe-p1': {zh:'在距首都拉罗汤加约1,200公里外的马尼希基环礁，生活着不到250位居民，几乎所有人都以养殖黑珍珠为生，这里也被称为"珍珠之岛"。', en:'On Manihiki Atoll, some 1,200 km from the capital Rarotonga, fewer than 250 residents live, nearly all of them tied to black pearl farming — the reason it\'s known as the "Island of Pearls."'},
+    't-pe-p2': {zh:'黑珍珠由黑蝶贝分泌孕育，需要在潟湖中生长18个月到2年才能收获，呈现出从银灰、孔雀绿到玫瑰紫的丰富光泽，是库克群岛最具代表性的出口产品之一。', en:'Black pearls are secreted by the black-lipped oyster and take 18 months to 2 years to mature in the lagoon, emerging in lustrous shades from silver-grey to peacock green to rose-purple — one of the Cook Islands\' signature exports.'},
+    't-pe-p3': {zh:'但马尼希基本身也异常脆弱：整座环礁最高处仅海拔4米左右，1997年的热带气旋"马丁"曾夺去19条生命，如今气候变化带来的海平面上升，正让这座"珍珠之岛"的未来同样悬于一线。', en:'But Manihiki itself is remarkably fragile — the entire atoll peaks at only about 4 meters above sea level. Cyclone Martin killed 19 people here in 1997, and rising seas driven by climate change now leave the future of this "Island of Pearls" hanging in the balance too.'},
+    't-pe-svg1': {zh:'马尼希基环礁 · 卫星视角', en:'Manihiki Atoll · Satellite view'},
+    't-pc1': {zh:'养殖周期 18–24 个月', en:'Cultivation cycle: 18–24 months'},
+    't-pc2': {zh:'最高海拔约 4 米', en:'Highest point: ~4 m'},
+    't-pc3': {zh:'常住人口不足 250 人', en:'Fewer than 250 residents'},
+    't-di-h2': {zh:'比本岛人口多得多的海外库克人', en:'More Cook Islanders Abroad Than at Home'},
+    't-di-tag': {zh:'Diaspora · 海外库克人', en:'Diaspora'},
+    't-di-p': {zh:'库克群岛本岛常住人口约1.76万，而持新西兰护照、生活在新西兰的库克群岛人却超过6万——海外库克人的数量，是本岛人口的三倍以上。', en:'Around 17,600 people live in the Cook Islands itself, while more than 60,000 Cook Islanders — all holding New Zealand passports — live in New Zealand. The diaspora outnumbers the resident population more than three to one.'},
+    't-di-k1': {zh:'国籍', en:'Citizenship'},
+    't-di-v1': {zh:'库克群岛人自动持有新西兰国籍，可自由迁徙、居住与工作', en:'Cook Islanders automatically hold New Zealand citizenship, with free movement, residence, and work rights'},
+    't-di-v2-k': {zh:'治理', en:'Governance'},
+    't-di-v2': {zh:'自1965年起实行内部完全自治，外交与国防由新西兰协助', en:'Fully self-governing internally since 1965, with New Zealand assisting on foreign affairs and defense'},
+    't-di-k3': {zh:'经济', en:'Economy'},
+    't-di-v3': {zh:'旅游业约占国内生产总值一半，是当之无愧的经济支柱', en:'Tourism accounts for roughly half of GDP, making it the clear backbone of the economy'},
+    't-di-k4': {zh:'追问', en:'The question'},
+    't-di-v4': {zh:'当大多数"库克人"生活在库克群岛之外，这个身份最终由谁、又该如何定义？', en:'When most "Cook Islanders" live outside the Cook Islands, who ultimately gets to define that identity, and how?'},
+    't-field-h2': {zh:'旅行者眼中的库克群岛', en:'The Cook Islands, Through a Traveler\'s Eyes'},
+    't-field-tag': {zh:'Field Footage · 民间影像', en:'Field Footage'},
+    't-field-p1': {zh:'相比更知名的南太平洋岛国，库克群岛保持着一种低调的松弛感——没有拥挤的人潮，却有着常被称为"世界最美"的潟湖。', en:'Compared to better-known South Pacific destinations, the Cook Islands keep a low-key, unhurried air — no crowds, but a lagoon often called the most beautiful in the world.'},
+    't-field-p2': {zh:'独立旅行者的镜头记录下艾图塔基潟湖的浅水跳岛、拉罗汤加的环岛骑行，以及这个国家不紧不慢、以海洋为节奏的日常生活。', en:'Independent travelers\' footage captures shallow-water island-hopping in Aitutaki\'s lagoon, cycling around Rarotonga, and the unhurried, ocean-paced rhythm of everyday life here.'},
+    't-foot1': {zh:'波利尼西亚 · 南太平洋 · 自由联合于 1965 年', en:'Polynesia · South Pacific · Free association since 1965'},
+    't-foot-title': {zh:'库克群岛 · Cook Islands', en:'Cook Islands'},
+    't-foot2': {zh:'地图：Google Maps ｜ 影像：Wikimedia Commons（CC BY / CC BY-SA / PD）｜ 视频：YouTube<br>数据参考：维基百科、库克群岛统计局、中国外交部公开资料', en:'Map: Google Maps ｜ Imagery: Wikimedia Commons (CC BY / CC BY-SA / PD) ｜ Video: YouTube<br>Data: Wikipedia, Cook Islands Statistics Office, Chinese Ministry of Foreign Affairs public sources'}
+  };
+
+  const pageMeta = {
+    zh:{title:'库克群岛 Cook Islands — 深蓝色的珍珠', lang:'zh-CN', favicon:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMHSURBVGhD7ZhRSJNRFMeP1jYlkU3ct3IbKVaGLHtNjJVv9qKNFUmUDxqxPYhPPfkQg2SQ+FBG+bCCSiIhiXwvS4p6KCozp4QzmS50y4nsy82Z9HBtfNyxubvd651wf08f53/H9t8599xzv4JTTR9hN1OIB3YbwgBvhAHeCAO8EQZ4IwzwRhjgjTCQFoOktrdIeJQqDA00WnV3+mo6HeYupxnX6MHQQJlOpS9XA4CtWWLnYU/loat4jBLeadlYUVRdVQwAVZXFC4HYz7kovihnGGYAAHp6ZyenZAD47pVHx8K4TIOCLO7E9hap08GqJADg9JlPeCg1bDOwA+SUgfmF2Jx/DZf/o9OqwitxPJoB3a4ZPJSanAy8+7CS6svaL1e0XTwQDK1/GY/09M7iMj1YlVBDvRYA9OXqSGQD16jCxECdpQR1z9XVjVv3/LhMFQol1OU0S5JaueCgudhk1Gy7SZIZGl4cn4jg0bRQMDDosaCfmzv9A/7hF0t4NC1MSmgnoZABpVRnKbndW4Oqv/nCV6XECMoZcHSY0MPL18vKeJ/7yKDHMuixKINUoGmg0aqrPboPAIKhdaz5GPRqk1FDa6sooWmgo82IHp4+W8Q1ZlAz0H2tCv3BM7NrpJ0kF+hs4jpLyc0bh4s0hQDwfGRpPhDDPtJ6zoAuN/0D6c61HzN/OJwDFAfs5La2LdRKiBfZZKDLabY1SwDw6MmvB48D6O3DyXotvk5BfpVQz/XqhhNaopM/MW4Q3bYyIZsS2m/Yaudv36/g2o6TTQZGho6Xlu6Nxjabzn5utOrKdCp8RRIZlhAiw6wiiA0YJPXQw2NoVL50ZYLiKJqAqMyIS6jVbkAP3mkZ13hAnIH7d2vRbcvl9o2OhXdZCWU9LedLF0pMy98mybo1OwgMJKZldHnFZU4QGDhv29q+k1My6XnJDgIDLrcvGFqPxjZdbh+u8YPg9bos/w39jgcCsSwOYLNRsxyO++ejr95QfkdN1oXyEIISyk+EAd4IA7wRBngjDPBGGOCNMMCbfz2cK0qvz1x2AAAAAElFTkSuQmCC'},
+    en:{title:'Cook Islands — Pearl of the Pacific', lang:'en', favicon:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALrSURBVEhL7ZRNTNNgGMffdnTdyhzbOjbYF4xtIQaQiPgRDYJIIoaAkasHvUg0RGLi2YsxkYMePUiMykFPHrx40KgofiBkQSIwYYAM2ECBrdtYu25rVw9LZtsNqhEOJvzSS//vv++/T573faDGVjfYSWCxsN3sBkiyGyDJjgdAeS8aisK1Naqz7QaXA8N1SEZkGO7NYOjWbZ/YvSV5KtDjyPlzpTevO+rr1CzLfZ3YGHZHPFNkiEiJrX+AuAI9jnSeMXR2GHwL8f4nK59HIvxVAADHiQQJBBWgKFxfp24/XTzpifXe8Q0NRzgOiJ6/pYD/YjGhTQ3ajRgzMEj4Fmn+Ui56HGltwVuacVOJHEFgkmTdX6JPn61OeGJ8m6zc2ZV9cdixjrZi7yx170GAb8rFYVdeuWRta9WzLDc9Qy0FaDbN7avaU1utikTZ+YV41imoQC6H5AgUDEk0E0XhShdWvVc1MEjc7VsKR5iM2Nyo67lsPdmkHR2LZkRxD2QyCEHynCsRZTbFqRacCKeGRiJEmMn0hqbTc9+paS9pNSsO7FdnzdLb5aLCZEYD6lukX78N8fWNGOtfThQWykqM8qwoCEgk01ScVSolUmEYQhBIrG6CMCDBUXHWWYEdOVTE1/8FQcD8Qvzlq6DFjLY06TRFgv7zoeLs2nqyzKpobtTxdZVKZjGhJMn++JnMioKAaJQZG4/5A4mGY5prPWXlNkV2CUXhE8e13V0WAIB/OfFxKGw0yo8eLsr+B4rCTrvS5cS+eUl+b8SjAgBQU6W62m1z2JVUnPX7E6vrSQyT2SwKrabg3QfiRu88AMBRobx4wXywTh0MpXyLNMtyuA6xWRQzc1Tfw8D45O+7JrhoGVbXku7RKMNwGnWByYQ67JhOhwSDqecv1vsfr9B0GgBAEIxnigQA2CzKShdmLkUhCHr/KXz/UcA7S/F3y1NBBijfMRHNolxP7rDa9ETmjrncjyUNWwVsF7sBkvz/Ab8AfZU5z9eZMvMAAAAASUVORK5CYII='}
+  };
+
+  const fieldVideo = {
+    zh: 'https://www.youtube.com/embed/R50sBIsv67M',
+    en: 'https://www.youtube.com/embed/SaJMksaivTw'
+  };
+
+  let currentLang = 'zh';
+
+  function setFavicon(href){
+    const old = document.getElementById('faviconLink');
+    if(old) old.remove();
+    const link = document.createElement('link');
+    link.id = 'faviconLink';
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = href;
+    document.head.appendChild(link);
+  }
+  setFavicon(pageMeta.zh.favicon);
+
+  function setLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = pageMeta[lang].lang;
+    document.title = pageMeta[lang].title;
+    setFavicon(pageMeta[lang].favicon);
+    document.getElementById('langZh').classList.toggle('on', lang==='zh');
+    document.getElementById('langEn').classList.toggle('on', lang==='en');
+    const fv = document.getElementById('fieldVideoFrame');
+    if(fv && fv.src !== fieldVideo[lang]) fv.src = fieldVideo[lang];
+    Object.keys(translations).forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.innerHTML = translations[id][lang];
+    });
+  }
+</script>
+
+</body>
+</html>
